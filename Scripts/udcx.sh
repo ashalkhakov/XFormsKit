@@ -68,7 +68,7 @@ else
   if [ "$platform" = win32-x64 ]; then
     binary=$(ls "$bundle"/*.dll | head -1)
     linked=$(PATH="$dirs:$PATH" ldd "$binary")
-    # the tree's, and GNUstep's Local libraries (Opal, corebase); MSYS2's
+    # the tree's, and GNUstep's Local libraries (Opal, corebase, UDSVGKit); MSYS2's
     # own (libc++, ICU, zlib…) UDCode has, beside gnustep-base
     carried=$(echo "$linked" | awk '{print $3}' | grep -iE "/GNUstep/Local/|^$root/" || true)
   else

@@ -15,8 +15,8 @@ built `.app` runs from anywhere.
 ## iOS
 
 The framework target is multiplatform. On an iPhone SDK it leaves out the
-AppKit layer and builds the engine, XPath, XFDOM, the SVG renderer and the
-UIKit form layer:
+AppKit layer and builds the engine, XPath, XFDOM, the SVG bridge to
+[UDSVGKit](https://github.com/ashalkhakov/UDSVGKit) and the UIKit form layer:
 
     xcodebuild -project XFormsKit.xcodeproj -scheme XFormsKit \
       -destination 'platform=iOS Simulator,name=iPhone 17' test
@@ -42,7 +42,8 @@ is the useful thing a host can do today.
 ## GNUstep (Linux)
 
 Needs gnustep-base, gnustep-gui and a back end, gnustep-make, libs-corebase,
-Opal (CoreGraphics/CoreText for the SVG renderer) and
+Opal (CoreGraphics/CoreText for UDSVGKit, which draws SVG),
+[UDSVGKit](https://github.com/ashalkhakov/UDSVGKit) and
 [tools-xctest](https://github.com/gnustep/tools-xctest). A handful of fixes to
 GNUstep itself matter, and they live in the shared
 [gnustep-patches](https://github.com/ashalkhakov/gnustep-patches) repository,

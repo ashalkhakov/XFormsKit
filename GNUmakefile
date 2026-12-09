@@ -185,7 +185,7 @@ XFormsKit_OBJC_FILES = \
 	Sources/XFormsKit/DOM/XFDOMElement.m \
 	Sources/XFormsKit/DOM/XFDOMDocument.m \
 	Sources/XFormsKit/DOM/XFDOMParser.m \
-	Sources/XFormsKit/SVG/XFSVGDocument.m \
+	Sources/XFormsKit/SVG/UDSVGDocument+XFHostNode.m \
 	Sources/XFormsKit/RichText/XFRichText.m \
 	Sources/XFormsKit/UIKit/XFFormRows.m \
 	Sources/XFormsKit/AppKit/XFFormView.m \
@@ -206,14 +206,11 @@ endif
 
 XFormsKit_INCLUDE_DIRS = -ISources -ISources/XFormsKit -ISources/XFormsKit/XPath
 XFormsKit_OBJCFLAGS += -fobjc-arc -Wall -Wextra
-# Opal supplies CoreGraphics and CoreText on GNUstep; the SVG renderer
-# draws through both. Apple platforms get them from the system frameworks,
-# which the Xcode project links instead. corebase comes with them: the
-# CoreText calls are reference counted with CFRelease and name their
-# arguments with CFSTR, and those two live in corebase rather than in
-# Opal -- without it the framework loads and then dies at the first
-# <text> it paints.
-XFormsKit_LIBRARIES_DEPEND_UPON += -ldispatch -lnettle -lopal -lgnustep-corebase
+# UDSVGKit draws a form's SVG (UDSVGKitUI's view on AppKit), through
+# CoreGraphics and CoreText, which Opal supplies on GNUstep; corebase comes
+# with them (CFRelease, CFSTR). The release .github/pins.env names installs
+# all of it into the GNUstep tree.
+XFormsKit_LIBRARIES_DEPEND_UPON += -ldispatch -lnettle -lUDSVGKitUI -lUDSVGKit -lopal -lgnustep-corebase
 # Windows: a DLL exports what it marks, and once the runtime marks its
 # classes, its C constants and functions must be marked too: XFORMSKIT_EXPORT
 # (in its headers) is "export" while it is built, an import elsewhere.
@@ -255,9 +252,9 @@ XFormsKitTests_RESOURCE_FILES = Tests/Fixtures/hello.xhtml
 XFormsKitTests_INCLUDE_DIRS = -ISources -ISources/XFormsKit -ISources/XFormsKit/XPath \
                               -ISources/XFormsKit/AppKit -ISources/XFormsDesignKit
 XFormsKitTests_OBJCFLAGS += -fobjc-arc -Wall
-# Opal and corebase too: the SVG tests draw through CoreGraphics themselves,
-# and a Windows DLL names every library it uses.
-XFormsKitTests_BUNDLE_LIBS += -lXFormsKit -lXCTest -lopal -lgnustep-corebase
+# UDSVGKit, Opal and corebase too: the SVG tests draw through CoreGraphics
+# themselves, and a Windows DLL names every library it uses.
+XFormsKitTests_BUNDLE_LIBS += -lXFormsKit -lXCTest -lUDSVGKitUI -lUDSVGKit -lopal -lgnustep-corebase
 # The framework's import library is beside its DLL on Windows
 # (XFormsKit.framework), in Versions/Current elsewhere.
 XFormsKitTests_LIB_DIRS += -L./XFormsKit.framework/Versions/Current -L./XFormsKit.framework

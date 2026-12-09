@@ -1920,11 +1920,10 @@ static const CGFloat kXFGridMinRowHeight = 36;
 
 #pragma mark - Markup
 
-/// Draws an <svg> host node. The renderer is the portable one -- the same
-/// XFSVGDocument the AppKit widget draws, through the same CGContext -- so
-/// a chart looks the same on both platforms.
+/// Draws an <svg> host node: UDSVGKit's document, as the AppKit view draws
+/// it, through a CGContext, so a chart looks the same on both platforms.
 @interface XFSVGContentView : UIView
-@property (nonatomic, strong, nullable) XFSVGDocument *svgDocument;
+@property (nonatomic, strong, nullable) UDSVGDocument *svgDocument;
 @end
 
 @implementation XFSVGContentView
@@ -2075,9 +2074,9 @@ static const CGFloat kXFGridMinRowHeight = 36;
     self.body.hidden = trimmed.length == 0;
 
     for (XFHostNode *node in svgNodes) {
-        XFSVGDocument *document = [XFSVGDocument documentWithHostNode:node
-                                                            processor:self.formController.processor
-                                                          contextNode:row.contextNode];
+        UDSVGDocument *document = [UDSVGDocument xf_documentWithHostNode:node
+                                                               processor:self.formController.processor
+                                                             contextNode:row.contextNode];
         XFSVGContentView *view = [[XFSVGContentView alloc] initWithFrame:CGRectZero];
         view.svgDocument = document;
         view.backgroundColor = [UIColor clearColor];

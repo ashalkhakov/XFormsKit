@@ -291,12 +291,16 @@ back: Opal ships CoreGraphics *and* CoreText, and gnustep-gui's
 `NSGraphicsContext` already declares `- (CGContextRef)CGContext`, the same
 accessor Apple's has.
 
-`Sources/XFormsKit/SVG/XFSVGDocument.m` (1,510 lines) is now the renderer:
-scanning, path data, the arc conversion, transforms, colours, the render
-tree, paint servers, drawing, hit testing — all through `CGPath`,
+The renderer is [UDSVGKit](https://github.com/ashalkhakov/UDSVGKit)'s
+`UDSVGDocument`: scanning, path data, the arc conversion, transforms,
+colours, paint servers, drawing, hit testing, all through `CGPath`,
 `CGAffineTransform`, `CGColor`, `CGGradient`, `CGContext` and `CTFont`,
-with no view layer. `Sources/XFormsKit/AppKit/XFSVGView.m` is what remains
-of the AppKit host: 80 lines, excluded from the iOS build.
+with no view layer. XFormsKit's part is
+`Sources/XFormsKit/SVG/UDSVGDocument+XFHostNode.m`, which builds the
+document's nodes from the host tree (templates resolved, repeats and
+switches expanded, each node's `representedObject` its host element), and
+`Sources/XFormsKit/AppKit/XFSVGView.m`, a `UDSVGView` that rebuilds from its
+host node, excluded from the iOS build.
 
 Three things were written around gaps in Opal rather than into them:
 
@@ -308,10 +312,9 @@ Three things were written around gaps in Opal rather than into them:
 - `CFAutorelease` is not dependable where CoreFoundation is optional, so
   every created path, colour and gradient is explicitly owned and
   released. The two public factories say so in their names:
-  `+createPathWithSVGPathData:` and `+createColorWithSVGString:`.
+  `UDSVGSyntax`'s `+createPathWithData:` and `+createColorWithString:`.
 
-The iOS framework now carries `XFSVGDocument` and `XFSVGNode` and links
-CoreGraphics and CoreText; CI asserts that, and that no view class comes
+The iOS framework links UDSVGKit, CoreGraphics and CoreText; CI asserts that, and that no view class comes
 with them. The GNUstep stack CI builds on (gnustep-patches' image) carries
 libs-corebase and Opal, and the GNUmakefile links `-lopal`.
 
@@ -320,9 +323,8 @@ that were open here:
 
 - **It builds, and the context is usable.** Opal compiles in CI with the
   one patch the shared `gnustep-patches` repository carries for it
-  (`CGRectUnion` on an empty rect), and
-  `-[NSGraphicsContext CGContext]` hands back a context the renderer draws
-  into; no offscreen-bitmap detour was needed.
+  (`CGRectUnion` on an empty rect). The window's context is cairo's, not
+  Opal's, so `UDSVGView` draws into an Opal bitmap and composites it.
 - **`CTFontCreateUIFontForLanguage` cannot be asked for a UI font.** Opal
   ignores the font type entirely and wraps the language in an array
   without checking it, so the `NULL` language every Apple caller passes
@@ -343,8 +345,9 @@ that were open here:
 
 Measurement needed nothing: `CTFontGetGlyphsForCharacters`,
 `CTFontGetAdvancesForGlyphs`, `CTFontGetAscent` and `CTFontGetDescent`
-behave as on Apple. `XFSVGRenderTests`, which reads ink bounds out of a
-bitmap context, runs on all three platforms.
+behave as on Apple. UDSVGKit's render tests, which read ink bounds out of a
+bitmap context, run on macOS and GNUstep; `XFSVGRenderTests` runs here on
+all three platforms.
 
 ### Phase 3 — Portable text and layout extraction — **done**
 
@@ -507,7 +510,7 @@ toolbar on the base cell, which replaces the key-view loop.
 **What the idiom has no answer for, and we do:** `xf:output` with an image
 or SVG, and arbitrary host markup — prose, `<table>`, mixed content. Those
 get a markup cell that renders a run of host nodes through the portable
-layout pass at a measured height, with `XFSVGDocument` drawing into its
+layout pass at a measured height, with `UDSVGDocument` drawing into its
 `CGContext`. That is the escape hatch XLForm lacks, and it is why the
 layout extraction still matters: it serves markup runs and measurement
 rather than the whole canvas.
@@ -548,7 +551,7 @@ toggles, or tapping the chosen item would leave it with nothing.
 
 Every row kind in the inventory is implemented, upload and markup
 included. Markup renders prose with Dynamic Type styles taken from the
-host tags, and draws SVG through the portable `XFSVGDocument` — the same
+host tags, and draws SVG through the portable `UDSVGDocument` — the same
 renderer the AppKit widget uses, so a chart is identical on both.
 
 An image `xf:output` gets a row that draws the picture: sent to the value
