@@ -84,17 +84,20 @@ installcheck:
 
 # The framework for both iPhone SDKs, and what came out of it: the engine and
 # the UIKit form layer, never AppKit's widget layer. CoreGraphics and
-# CoreText are expected (the SVG renderer draws through them).
+# CoreText are expected (UDSVGKit's renderer draws through them).
 IOS_FRAMEWORK = $(PRODUCTS)/Debug-iphonesimulator/XFormsKit.framework/XFormsKit
 ios:
 	$(XCODEBUILD) -scheme XFormsKit -configuration Debug -destination 'generic/platform=iOS Simulator' build
 	$(XCODEBUILD) -scheme XFormsKit -configuration Debug -destination 'generic/platform=iOS' build CODE_SIGNING_ALLOWED=NO
 	otool -L $(IOS_FRAMEWORK) | tail -n +2
 	@if otool -L $(IOS_FRAMEWORK) | grep -q "/AppKit.framework/"; then echo "the iOS framework links AppKit"; exit 1; fi
+	@otool -L $(IOS_FRAMEWORK) | grep -q "/UDSVGKit.framework/" \
+	  || { echo "the iOS framework does not link UDSVGKit: the SVG renderer is missing"; exit 1; }
+	@if otool -L $(IOS_FRAMEWORK) | grep -q "/UDSVGKitUI.framework/"; then echo "the iOS framework links UDSVGKitUI"; exit 1; fi
 	@otool -L $(IOS_FRAMEWORK) | grep -q "/UIKit.framework/" \
 	  || { echo "the iOS framework does not link UIKit: the form layer is missing"; exit 1; }
 	@classes=$$(nm -arch arm64 -gU $(IOS_FRAMEWORK) | sed -n 's/.*_OBJC_CLASS_\$$_//p'); \
-	  for c in XFProcessor XFDOMDocument XFXPath XFSubmission XFSVGDocument XFRichText XFFormRows XFFormViewController; do \
+	  for c in XFProcessor XFDOMDocument XFXPath XFSubmission XFSVGContentView XFRichText XFFormRows XFFormViewController; do \
 	    echo "$$classes" | grep -qx "$$c" || { echo "$$c is missing from the iOS framework"; exit 1; }; \
 	  done; \
 	  for c in XFFormView XFSVGView XFRichTextEditor XFTableAdapter XFBadgeView; do \

@@ -113,7 +113,7 @@ flowchart LR
 | Path | What |
 |---|---|
 | `Sources/XFormsKit/` | Engine: processor, model, controls, actions, events, submission |
-| `Sources/XFormsKit/XPath/` · `DOM/` · `SVG/` · `RichText/` | Portable subsystems |
+| `Sources/XFormsKit/XPath/` · `DOM/` · `SVG/` · `RichText/` | Portable subsystems (`SVG/` builds [UDSVGKit](https://github.com/ashalkhakov/UDSVGKit) drawings from the form) |
 | `Sources/XFormsKit/AppKit/` · `UIKit/` | The two front ends |
 | `Sources/XFormsDesignKit/` | The designer's editor as a framework, for the designer and other apps to host |
 | `Apps/` | Viewer, designer, iOS app, AppImage launcher |
@@ -123,6 +123,7 @@ flowchart LR
 
 ## Documentation
 
+- [Design](docs/DESIGN.md): the objects and their responsibilities
 - [Building](docs/building.md) and [packaging](docs/packaging.md)
 - [XSLTForms → XFormsKit class map](docs/XSLTForms-mapping.md) and [gap list](docs/XSLTForms-gaps.md)
 - [iOS port plan](docs/ios-port-plan.md) · [W3C suite as XCTests](docs/w3c-xctests.md) · [Submission authentication](docs/submission-auth.md)

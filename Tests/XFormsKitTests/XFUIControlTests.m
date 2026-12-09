@@ -1044,71 +1044,6 @@
                                      inContext:itemCtx], @"v9p2");
 }
 
-// SVG parsing primitives: path data (arcs included), transform-list
-// order, colors, style declarations, unit lengths.
-- (void)testSVGParsingPrimitives
-{
-    [NSApplication sharedApplication];
-    // a unit square, closed
-    CGPathRef square = [XFSVGDocument createPathWithSVGPathData:@"M 0 0 L 10 0 L 10 10 L 0 10 Z"];
-    XCTAssertTrue(square != NULL);
-    CGRect b = CGPathGetBoundingBox(square);
-    XCTAssertEqualWithAccuracy(CGRectGetWidth(b), 10.0, 0.001);
-    XCTAssertEqualWithAccuracy(CGRectGetHeight(b), 10.0, 0.001);
-    CGPathRelease(square);
-
-    // quarter-circle arc from (100,0) to (0,100) sweeping through (~70.7,~70.7)
-    CGPathRef arc = [XFSVGDocument createPathWithSVGPathData:@"M 100 0 A 100 100 0 0 1 0 100"];
-    CGRect ab = CGPathGetBoundingBox(arc);
-    XCTAssertTrue(CGRectGetMaxX(ab) > 99 && CGRectGetMaxY(ab) > 99);
-    CGPoint end = CGPathGetCurrentPoint(arc);
-    XCTAssertEqualWithAccuracy(end.x, 0.0, 0.01);
-    XCTAssertEqualWithAccuracy(end.y, 100.0, 0.01);
-    CGPathRelease(arc);
-
-    // relative commands and implicit linetos after moveto
-    CGPathRef rel = [XFSVGDocument createPathWithSVGPathData:@"m 5 5 10 0 l 0 10"];
-    CGPoint relEnd = CGPathGetCurrentPoint(rel);
-    XCTAssertEqualWithAccuracy(relEnd.x, 15.0, 0.001);
-    XCTAssertEqualWithAccuracy(relEnd.y, 15.0, 0.001);
-    CGPathRelease(rel);
-
-    // transform lists apply left to right with the rightmost hitting the
-    // point first: translate(10,0) rotate(90) maps (1,0) to (10,1)
-    CGAffineTransform t = [XFSVGDocument transformWithSVGString:@"translate(10,0) rotate(90)"];
-    CGPoint p = CGPointApplyAffineTransform(CGPointMake(1, 0), t);
-    XCTAssertEqualWithAccuracy(p.x, 10.0, 0.001);
-    XCTAssertEqualWithAccuracy(p.y, 1.0, 0.001);
-
-    CGColorRef hex = [XFSVGDocument createColorWithSVGString:@"#0685C6"];
-    XCTAssertTrue(hex != NULL);
-    const CGFloat *rgba = CGColorGetComponents(hex);
-    XCTAssertEqualWithAccuracy(rgba[0], 0x06 / 255.0, 0.005);
-    XCTAssertEqualWithAccuracy(rgba[2], 0xC6 / 255.0, 0.005);
-    CGColorRelease(hex);
-
-    CGColorRef shorthand = [XFSVGDocument createColorWithSVGString:@"#ab0"];
-    XCTAssertTrue(shorthand != NULL);
-    CGColorRelease(shorthand);
-    CGColorRef named = [XFSVGDocument createColorWithSVGString:@"black"];
-    XCTAssertTrue(named != NULL);
-    CGColorRelease(named);
-    XCTAssertTrue([XFSVGDocument createColorWithSVGString:@"none"] == NULL);
-    CGColorRef wash = [XFSVGDocument createColorWithSVGString:@"url(#pattern)"];
-    XCTAssertTrue(wash != NULL, @"paint servers degrade to a neutral wash, not to nothing");
-    CGColorRelease(wash);
-
-    NSDictionary *style = [XFSVGDocument declarationsWithSVGStyle:
-        @"fill:{#404040}; stroke : black ;stroke-width:1;"];
-    XCTAssertEqualObjects(style[@"stroke"], @"black");
-    XCTAssertEqualObjects(style[@"stroke-width"], @"1");
-
-    XCTAssertEqualWithAccuracy([XFSVGDocument lengthWithSVGString:@"4.1mm" fallback:0],
-                               4.1 * 96.0 / 25.4, 0.01);
-    XCTAssertEqualWithAccuracy([XFSVGDocument lengthWithSVGString:@"12" fallback:0], 12.0, 0.001);
-    XCTAssertEqualWithAccuracy([XFSVGDocument lengthWithSVGString:nil fallback:7], 7.0, 0.001);
-}
-
 // The render tree over the host DOM: AVTs resolved per repeat item
 // (position() included), text gathered from xf:output, sizes from the
 // svg element — the piechart/flags shape of dynamic SVG.
@@ -1141,10 +1076,10 @@
     XCTAssertEqualWithAccuracy([svg frame].size.width, 200.0, 0.001);
     XCTAssertEqualWithAccuracy([svg frame].size.height, 100.0, 0.001);
 
-    XFSVGNode *root = svg.svgDocument.root;
+    UDSVGNode *root = svg.document.root;
     NSMutableArray *rects = [NSMutableArray array];
     NSMutableArray *texts = [NSMutableArray array];
-    for (XFSVGNode *child in root.children) {
+    for (UDSVGNode *child in root.children) {
         if ([child.tag isEqualToString:@"rect"]) {
             [rects addObject:child];
         } else if ([child.tag isEqualToString:@"text"]) {
@@ -1152,21 +1087,21 @@
         }
     }
     XCTAssertEqual(rects.count, (NSUInteger)2, @"one per repeat item");
-    XCTAssertEqualObjects(((XFSVGNode *)rects[0]).attributes[@"fill"], @"#101010");
-    XCTAssertEqualObjects(((XFSVGNode *)rects[1]).attributes[@"fill"], @"#202020");
-    XCTAssertEqualObjects(((XFSVGNode *)rects[0]).attributes[@"y"], @"20", @"position() carries");
-    XCTAssertEqualObjects(((XFSVGNode *)rects[1]).attributes[@"y"], @"40");
-    XCTAssertEqualObjects(((XFSVGNode *)rects[1]).attributes[@"width"], @"60");
+    XCTAssertEqualObjects(((UDSVGNode *)rects[0]).attributes[@"fill"], @"#101010");
+    XCTAssertEqualObjects(((UDSVGNode *)rects[1]).attributes[@"fill"], @"#202020");
+    XCTAssertEqualObjects(((UDSVGNode *)rects[0]).attributes[@"y"], @"20", @"position() carries");
+    XCTAssertEqualObjects(((UDSVGNode *)rects[1]).attributes[@"y"], @"40");
+    XCTAssertEqualObjects(((UDSVGNode *)rects[1]).attributes[@"width"], @"60");
     XCTAssertEqual(texts.count, (NSUInteger)2);
-    XCTAssertEqualObjects(((XFSVGNode *)texts[0]).text, @"A: 4", @"output values gathered");
-    XCTAssertEqualObjects(((XFSVGNode *)texts[1]).text, @"B: 6");
+    XCTAssertEqualObjects(((UDSVGNode *)texts[0]).text, @"A: 4", @"output values gathered");
+    XCTAssertEqualObjects(((UDSVGNode *)texts[1]).text, @"B: 6");
 
     // refresh keeps the tree live: change a value, rebuild, re-read
     XFXMLElement *data = [[p defaultInstance] documentElement];
     XFXMLElement *first = (XFXMLElement *)[data childAtIndex:0];
     [first setStringValue:@"9"];
     [svg rebuild];
-    for (XFSVGNode *child in svg.svgDocument.root.children) {
+    for (UDSVGNode *child in svg.document.root.children) {
         if ([child.tag isEqualToString:@"rect"]) {
             XCTAssertEqualObjects(child.attributes[@"width"], @"90");
             break;
@@ -1211,16 +1146,13 @@
         }
     }
     XCTAssertNotNil(svg);
-    XFSVGDocument *doc = svg.svgDocument;
+    UDSVGDocument *doc = svg.document;
 
-    // definitions registered, not painted in place
-    XCTAssertNotNil([doc nodeForIdentifier:@"grad"]);
-    XCTAssertNotNil([doc nodeForIdentifier:@"pat"]);
+    // definitions found by id, and drawn only where they are used
+    XCTAssertTrue([doc nodeForIdentifier:@"grad"].definition);
+    XCTAssertTrue([doc nodeForIdentifier:@"pat"].definition);
     XCTAssertNotNil([doc nodeForIdentifier:@"proto"]);
-    for (XFSVGNode *child in doc.root.children) {
-        XCTAssertFalse([child.tag isEqualToString:@"defs"]);
-        XCTAssertFalse([child.tag isEqualToString:@"lineargradient"]);
-    }
+    XCTAssertNil([doc nodeAtPoint:NSMakePoint(5, 5)], @"proto, where it is defined");
     XCTAssertEqual([[doc nodeForIdentifier:@"grad"] children].count, (NSUInteger)2,
                    @"gradient keeps its stops");
 
@@ -1228,19 +1160,19 @@
     XFXMLElement * (^byID)(NSString *) = ^XFXMLElement *(NSString *ident) {
         return [XFXML elementWithID:ident inNode:p.hostDocument];
     };
-    XCTAssertEqual([[doc nodeAtPoint:NSMakePoint(40, 25)] element], byID(@"gr"));
-    XCTAssertEqual([[doc nodeAtPoint:NSMakePoint(40, 75)] element], byID(@"pr"));
+    XCTAssertEqual([[doc nodeAtPoint:NSMakePoint(40, 25)] representedObject], byID(@"gr"));
+    XCTAssertEqual([[doc nodeAtPoint:NSMakePoint(40, 75)] representedObject], byID(@"pr"));
     // a transformed shape hits through its group's translate
-    XCTAssertEqual([[doc nodeAtPoint:NSMakePoint(110, 20)] element], byID(@"tr"));
+    XCTAssertEqual([[doc nodeAtPoint:NSMakePoint(110, 20)] representedObject], byID(@"tr"));
     // content reached through <use> reports the use element
-    XFSVGNode *used = [doc nodeAtPoint:NSMakePoint(125, 125)];
+    UDSVGNode *used = [doc nodeAtPoint:NSMakePoint(125, 125)];
     XCTAssertNotNil(used);
     XCTAssertEqualObjects(used.tag, @"use");
     // empty space hits nothing
     XCTAssertNil([doc nodeAtPoint:NSMakePoint(195, 195)]);
 
     // frames: the transformed rect reports its translated rectangle
-    NSRect tr = [doc frameOfElement:byID(@"tr")];
+    NSRect tr = [doc xf_frameOfElement:byID(@"tr")];
     XCTAssertEqualWithAccuracy(NSMinX(tr), 100.0, 0.5);
     XCTAssertEqualWithAccuracy(NSMinY(tr), 10.0, 0.5);
     XCTAssertEqualWithAccuracy(NSWidth(tr), 20.0, 0.5);

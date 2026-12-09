@@ -7,6 +7,15 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		SV0000000000000000000011 /* UDSVGKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = SV0000000000000000000001 /* UDSVGKit.xcframework */; };
+		SV0000000000000000000012 /* UDSVGKitUI.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = SV0000000000000000000002 /* UDSVGKitUI.xcframework */; platformFilters = (macos, ); };
+		SV0000000000000000000021 /* UDSVGKit.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = SV0000000000000000000001 /* UDSVGKit.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		SV0000000000000000000022 /* UDSVGKitUI.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = SV0000000000000000000002 /* UDSVGKitUI.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		SV0000000000000000000031 /* UDSVGKit.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = SV0000000000000000000001 /* UDSVGKit.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		SV0000000000000000000032 /* UDSVGKitUI.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = SV0000000000000000000002 /* UDSVGKitUI.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		SV0000000000000000000041 /* UDSVGKit.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = SV0000000000000000000001 /* UDSVGKit.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		SV0000000000000000000051 /* UDSVGKit.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = SV0000000000000000000001 /* UDSVGKit.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		SV0000000000000000000052 /* UDSVGKitUI.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = SV0000000000000000000002 /* UDSVGKitUI.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		D3675E9CA977D75E4D5C228B /* Sparkle.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 98D96A275723CC2CA5B6B54C /* Sparkle.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		D147EC0AEEB029EC8B47A0EC /* Sparkle.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 98D96A275723CC2CA5B6B54C /* Sparkle.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		UP0000010000000000000001 /* XFUpdater-Apple.m in Sources */ = {isa = PBXBuildFile; fileRef = UP0000000000000000000002 /* XFUpdater-Apple.m */; };
@@ -71,7 +80,7 @@
 		AA0000010000000000000023 /* hello.xhtml in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000023 /* hello.xhtml */; };
 		AA0000010000000000000024 /* XFormsKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000100 /* XFormsKit.framework */; };
 		AA0000010000000000000030 /* XFXPathLexer.m in Sources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000030 /* XFXPathLexer.m */; };
-		AA00000100000000000000300 /* XFSVGDocument.m in Sources */ = {isa = PBXBuildFile; fileRef = BB00000100000000000000300 /* XFSVGDocument.m */; };
+		AA00000100000000000000300 /* UDSVGDocument+XFHostNode.m in Sources */ = {isa = PBXBuildFile; fileRef = BB00000100000000000000300 /* UDSVGDocument+XFHostNode.m */; };
 		AA0000010000000000000031 /* XFXPathParser.m in Sources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000031 /* XFXPathParser.m */; };
 		AA0000010000000000000040 /* XFExprs.m in Sources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000040 /* XFExprs.m */; };
 		AA00000100000000000000400 /* XFRichText.m in Sources */ = {isa = PBXBuildFile; fileRef = BB00000100000000000000400 /* XFRichText.m */; };
@@ -444,6 +453,8 @@
 			dstPath = "";
 			dstSubfolderSpec = 10;
 			files = (
+				SV0000000000000000000021 /* UDSVGKit.xcframework in Embed Frameworks */,
+				SV0000000000000000000022 /* UDSVGKitUI.xcframework in Embed Frameworks */,
 				D147EC0AEEB029EC8B47A0EC /* Sparkle.xcframework in Embed Frameworks */,
 				EF00000100000000000000F7 /* XFormsKit.framework in Embed Frameworks */,
 			);
@@ -456,6 +467,8 @@
 			dstPath = "";
 			dstSubfolderSpec = 10;
 			files = (
+				SV0000000000000000000031 /* UDSVGKit.xcframework in Embed Frameworks */,
+				SV0000000000000000000032 /* UDSVGKitUI.xcframework in Embed Frameworks */,
 				D3675E9CA977D75E4D5C228B /* Sparkle.xcframework in Embed Frameworks */,
 				EF0000020000000000000001 /* XFormsKit.framework in Embed Frameworks */,
 				DK000000000000000000000E /* XFormsDesignKit.framework in Embed Frameworks */,
@@ -469,6 +482,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 10;
 			files = (
+				SV0000000000000000000041 /* UDSVGKit.xcframework in Embed Frameworks */,
 				MN0000010000000000000011 /* XFormsKit.framework in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
@@ -480,6 +494,8 @@
 			dstPath = "";
 			dstSubfolderSpec = 10;
 			files = (
+				SV0000000000000000000051 /* UDSVGKit.xcframework in Embed Frameworks */,
+				SV0000000000000000000052 /* UDSVGKitUI.xcframework in Embed Frameworks */,
 				XU0000000000000000000021 /* XFormsKit.framework in Embed Frameworks */,
 				XU0000000000000000000022 /* XFormsDesignKit.framework in Embed Frameworks */,
 			);
@@ -489,6 +505,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		SV0000000000000000000001 /* UDSVGKit.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = UDSVGKit.xcframework; path = .deps/UDSVGKit.xcframework; sourceTree = SOURCE_ROOT; };
+		SV0000000000000000000002 /* UDSVGKitUI.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = UDSVGKitUI.xcframework; path = .deps/UDSVGKitUI.xcframework; sourceTree = SOURCE_ROOT; };
 		98D96A275723CC2CA5B6B54C /* Sparkle.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = Sparkle.xcframework; path = .deps/Sparkle.xcframework; sourceTree = SOURCE_ROOT; };
 		MM0000010000000000000064 /* XFDExpressionField.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = XFDExpressionField.m; sourceTree = "<group>"; };
 		MM0000010000000000000065 /* XFDExpressionField.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = XFDExpressionField.h; sourceTree = "<group>"; };
@@ -545,8 +563,7 @@
 		BB0000010000000000000022 /* XFHelloFormTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = XFHelloFormTests.m; sourceTree = "<group>"; };
 		BB0000010000000000000023 /* hello.xhtml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = hello.xhtml; sourceTree = "<group>"; };
 		BB0000010000000000000030 /* XFXPathLexer.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = XFXPathLexer.m; sourceTree = "<group>"; };
-		BB00000100000000000000300 /* XFSVGDocument.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = XFSVGDocument.m; sourceTree = "<group>"; };
-		BB00000100000000000000301 /* XFSVGPriv.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = XFSVGPriv.h; sourceTree = "<group>"; };
+		BB00000100000000000000300 /* UDSVGDocument+XFHostNode.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "UDSVGDocument+XFHostNode.m"; sourceTree = "<group>"; };
 		BB0000010000000000000031 /* XFXPathParser.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = XFXPathParser.m; sourceTree = "<group>"; };
 		BB0000010000000000000032 /* XFXPathPriv.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = XFXPathPriv.h; sourceTree = "<group>"; };
 		BB0000010000000000000040 /* XFExprs.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = XFExprs.m; sourceTree = "<group>"; };
@@ -842,6 +859,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				SV0000000000000000000011 /* UDSVGKit.xcframework in Frameworks */,
+				SV0000000000000000000012 /* UDSVGKitUI.xcframework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -936,6 +955,8 @@
 			isa = PBXGroup;
 			children = (
 				98D96A275723CC2CA5B6B54C /* Sparkle.xcframework */,
+				SV0000000000000000000001 /* UDSVGKit.xcframework */,
+				SV0000000000000000000002 /* UDSVGKitUI.xcframework */,
 				BB0000010000000000000103 /* README.md */,
 				BB0000010000000000000102 /* COPYING.LIB */,
 				BB0000010000000000000105 /* LICENSE */,
@@ -1233,8 +1254,7 @@
 		GG00000100000000000000300 /* SVG */ = {
 			isa = PBXGroup;
 			children = (
-				BB00000100000000000000300 /* XFSVGDocument.m */,
-				BB00000100000000000000301 /* XFSVGPriv.h */,
+				BB00000100000000000000300 /* UDSVGDocument+XFHostNode.m */,
 			);
 			path = SVG;
 			sourceTree = "<group>";
@@ -1927,7 +1947,7 @@
 				AA0000010000000000000001 /* XFNamespaces.m in Sources */,
 				AA0000010000000000000002 /* XFErrors.m in Sources */,
 				AA00000100000000000000200 /* XFDOMNode.m in Sources */,
-				AA00000100000000000000300 /* XFSVGDocument.m in Sources */,
+				AA00000100000000000000300 /* UDSVGDocument+XFHostNode.m in Sources */,
 				AA00000100000000000000400 /* XFRichText.m in Sources */,
 				AA00000100000000000000500 /* XFFormRows.m in Sources */,
 				AA00000100000000000000503 /* XFFormViewController.m in Sources */,
@@ -1952,7 +1972,6 @@
 				AA0000010000000000000125 /* XFExprSource.m in Sources */,
 				AA0000010000000000000046 /* XFXPathFunction.m in Sources */,
 				AA0000010000000000000047 /* XFXPathCoreFunctions.m in Sources */,
-				AA00000100000000000000E7 /* XFSubmitControl.m in Sources */,
 				AA0000010000000000000048 /* XFFunctionCallExpr.m in Sources */,
 				AA0000010000000000000030 /* XFXPathLexer.m in Sources */,
 				AA0000010000000000000031 /* XFXPathParser.m in Sources */,

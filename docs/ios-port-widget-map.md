@@ -44,7 +44,7 @@ Source of truth for the AppKit column:
 | host `<table>` | `NSTableView` + [XFTableAdapter](../Sources/XFormsKit/AppKit/XFTableAdapter.m) | plain `UIView` grid | recommended: keep `XFTableModel`'s computed grid and lay cells out as ordinary subviews. A `UITableView` nested in the form's scroll view buys nothing and costs a lot |
 | hint/help/alert badges | `XFBadgeView` + tracking areas | tap-to-popover | no hover on iOS; `UIHoverGestureRecognizer` can add pointer support on iPad |
 | `view.toolTip` | native | `accessibilityHint` + popover | no tooltips on iOS |
-| SVG | [XFSVGView](../Sources/XFormsKit/AppKit/XFSVGView.m) | same renderer on Core Graphics | see plan phase 2 |
+| SVG | [XFSVGView](../Sources/XFormsKit/AppKit/XFSVGView.m), a UDSVGKit `UDSVGView` | UDSVGKit's `UDSVGDocument` on Core Graphics | see plan phase 2 |
 
 ## 2. AppKit idiom → UIKit idiom
 
@@ -149,5 +149,5 @@ spread comes from:
 | [XFTableAdapter.m](../Sources/XFormsKit/AppKit/XFTableAdapter.m) | 461 | replaced by a plain view grid on iOS; `XFTableModel` (engine) unchanged |
 | [XFRichTextEditor.m](../Sources/XFormsKit/AppKit/XFRichTextEditor.m) | 392 | rewritten on `UITextView` |
 | [XFRichText.m](../Sources/XFormsKit/AppKit/XFRichText.m) | 380 | portable after the font abstraction; moves to Core |
-| [XFSVGView.m](../Sources/XFormsKit/AppKit/XFSVGView.m) | 1,404 | parse + render tree + hit test → Core on Core Graphics; `drawRect:` host per platform |
+| [XFSVGView.m](../Sources/XFormsKit/AppKit/XFSVGView.m) | rebuild + hit test through host elements | the renderer is UDSVGKit's; `drawRect:` is `UDSVGView`'s |
 | [XFAppKitPriv.h](../Sources/XFormsKit/AppKit/XFAppKitPriv.h) | 277 | splits alongside the above |
