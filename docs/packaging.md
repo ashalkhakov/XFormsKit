@@ -67,7 +67,7 @@ AppImageUpdate and the like update it by the blocks that changed.
 gnustep-release-actions' `msi` makes `XFormsKit-<version>-win64.msi` on
 MSYS2 CLANG64, the same as every app's installer: the framework, the viewer,
 the designer and the launcher, in the GNUstep runtime they run on, with
-WinUXTheme for its look. Its Start menu shortcut starts the launcher, which
+Vitre (Windows 11's) for its look. Its Start menu shortcut starts the launcher, which
 asks which app; CI installs it and checks the launcher is still up 25
 seconds later. The viewer and the designer update themselves with WinSparkle
 through the stack's GSUpdater (*Check for Updates…*;
