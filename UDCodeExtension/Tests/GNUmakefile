@@ -21,6 +21,7 @@ XFUTests_OBJC_FILES = \
 XFUTests_RESOURCE_FILES = \
   ../XFUEditor.xib \
   ../XFUEditorMenus.xib \
+  ../Resources/LanguageInfo.plist \
   $(addprefix $(DESIGNKIT)/,$(XFORMSDESIGNKIT_RESOURCE_FILES))
 XFUTests_OBJCFLAGS += -fobjc-arc -fblocks -Wall
 ifeq ($(OS),Windows_NT)

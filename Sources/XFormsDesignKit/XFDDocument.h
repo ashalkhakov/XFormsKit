@@ -17,6 +17,9 @@
 /// go to the key window's designer through the responder chain.
 + (NSMenuItem *)formMenuItem;
 
+/// An empty starter form: what File > New opens.
++ (NSString *)starterXML;
+
 /// The form, once read.
 @property (nonatomic, strong, readonly) XFDFormEditor *formEditor;
 /// Its processor and commands (the form editor's).

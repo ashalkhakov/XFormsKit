@@ -8,7 +8,9 @@
 #import <UDCodeKit/UDCodeDocument.h>
 #import <UDPieceTable/UDTextModel.h>
 #import "XFUEditorViewController.h"
+#import <UDCodeKit/UDCommands.h>
 #import "XFUExtension.h"
+#import "XFDDocument.h"
 #import "XFUTextDiff.h"
 #import "XFormsDesignKit.h"
 #import "XFDInspectorPages.h"
@@ -18,6 +20,7 @@
 @property (nonatomic, strong) NSMutableArray<NSViewController *> *inspectors;
 @property (nonatomic, strong) NSMutableArray<UDCodeDocument *> *shownAsText;
 @property (nonatomic, assign) NSUInteger librariesClosed;
+@property (nonatomic, strong) NSMutableArray<NSArray<NSString *> *> *untitled;
 @end
 
 @implementation XFUTestWorkbench
@@ -37,6 +40,10 @@
 }
 - (void)showDocumentAsText:(UDCodeDocument *)document {
   [_shownAsText addObject:document];
+}
+- (void)openUntitledDocumentWithText:(NSString *)text languageMode:(NSString *)identifier {
+  if (!_untitled) _untitled = [NSMutableArray array];
+  [_untitled addObject:@[ text, identifier ]];
 }
 @end
 
@@ -290,6 +297,29 @@
   XCTAssertEqual(change.offset, 2u);
   XCTAssertEqual(change.length, 2u);
   XCTAssertEqualObjects(change.text, @"B\n");
+}
+
+// File › New › File from Template…'s Form: its command in the file/newFile
+// menu (LanguageInfo.plist), registered as the extension loads; run, the
+// designer's starter form, untitled, in the window.
+- (void)testNewFormIsInFileNewsMenu {
+  NSString *path = [[NSBundle bundleForClass:[XFUExtension class]] pathForResource:@"LanguageInfo" ofType:@"plist"];
+  NSDictionary *contributes = [NSDictionary dictionaryWithContentsOfFile:path][@"contributes"];
+  XCTAssertNotNil(contributes, @"%@", path);
+  UDCommandRegistry *commands = [[UDCommandRegistry alloc] init];
+  [commands addContributions:contributes source:@"XForms"];
+  NSArray<UDMenuEntry *> *entries = [commands entriesOfMenu:UDMenuNewFile];
+  XCTAssertEqualObjects([entries valueForKey:@"command"], @[ XFUNewFormCommand ]);
+  XCTAssertEqualObjects([entries valueForKey:@"title"], @[ @"Form" ]);
+  XCTAssertEqualObjects([entries valueForKey:@"group"], @[ @"XForms" ]);
+
+  [[[XFUExtension alloc] init] extensionDidLoad:[NSBundle bundleForClass:[XFUExtension class]]];
+  XFUTestWorkbench *workbench = [[XFUTestWorkbench alloc] init];
+  [[UDCommandRegistry sharedRegistry] executeCommand:XFUNewFormCommand workbench:(id<UDWorkbench>)workbench arguments:@[]];
+  XCTAssertEqual(workbench.untitled.count, 1u);
+  XCTAssertEqualObjects(workbench.untitled.firstObject.lastObject, @"xforms");
+  XCTAssertEqualObjects(workbench.untitled.firstObject.firstObject, [XFDDocument starterXML]);
+  XCTAssertTrue([XFUExtension textIsAForm:workbench.untitled.firstObject.firstObject]);
 }
 
 @end
