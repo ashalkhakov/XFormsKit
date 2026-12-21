@@ -80,8 +80,7 @@
     return [self readXMLString:xml error:error];
 }
 
-/// An empty starter form for File > New.
-- (NSString *)starterXML
++ (NSString *)starterXML
 {
     return
     @"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
@@ -105,7 +104,7 @@
 - (instancetype)initWithType:(NSString *)typeName error:(NSError **)error
 {
     self = [super initWithType:typeName error:error];
-    if (self && ![self readXMLString:[self starterXML] error:error]) {
+    if (self && ![self readXMLString:[XFDDocument starterXML] error:error]) {
         return nil;
     }
     return self;

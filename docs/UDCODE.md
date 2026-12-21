@@ -30,7 +30,12 @@ one built for another version or another platform.
 Opening an `.xhtml` file from the project navigator shows the form in a tab
 of its own, when the file is a form: XHTML with the XForms namespace in it.
 Any other XHTML opens as text, in the XML mode's colours, as it does without
-the extension. The designer's parts spread over UDCode's window the way an
+the extension.
+
+**File > New > File from Template…** lists **Form** under XForms (the
+extension's `xforms.newForm` command, in VS Code's `file/newFile` menu): the
+designer's starter form, untitled, in a tab of its own, saved where you
+choose. The designer's parts spread over UDCode's window the way an
 Xcode editor's do:
 
 | Part | Where it goes in UDCode |

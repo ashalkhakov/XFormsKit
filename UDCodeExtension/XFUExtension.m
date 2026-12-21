@@ -4,6 +4,11 @@
 #import <UDCodeKit/UDLanguageMode.h>
 #import <UDPieceTable/UDTextModel.h>
 #import "XFUEditorViewController.h"
+#import <UDCodeKit/UDCommands.h>
+#import <UDCodeKit/UDWorkbench.h>
+#import "XFDDocument.h"
+
+NSString *const XFUNewFormCommand = @"xforms.newForm";
 
 @implementation XFUExtension
 
@@ -30,6 +35,13 @@
 
 - (void)extensionDidLoad:(NSBundle *)bundle {
   (void)bundle;
+  // New Form: the designer's starter form, untitled, in the window's designer.
+  [[UDCommandRegistry sharedRegistry] registerCommand:XFUNewFormCommand
+                                              handler:^id(id<UDWorkbench> workbench, NSArray *arguments) {
+    (void)arguments;
+    [workbench openUntitledDocumentWithText:[XFDDocument starterXML] languageMode:@"xforms"];
+    return nil;
+  }];
 }
 
 - (void)extensionWillUnload:(NSBundle *)bundle {

@@ -10,6 +10,9 @@
 // of its text shows it as XML (its grammar is the XML mode's). An .xhtml
 // file that is no form (no XForms in it) opens as text. The designer's
 // Form menu is in UDCode's Editor menu.
+// File › New › File from Template…'s Form (LanguageInfo.plist's contributes).
+extern NSString *const XFUNewFormCommand;
+
 @interface XFUExtension : NSObject <UDExtension>
 // The Editor menu's items, from XFUEditorMenus.xib.
 + (NSArray<NSMenuItem *> *)editorMenuItems;

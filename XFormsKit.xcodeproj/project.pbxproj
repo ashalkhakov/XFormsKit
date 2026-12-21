@@ -333,6 +333,7 @@
 		XU000000000000000000002D /* XFUExtension.m in Sources */ = {isa = PBXBuildFile; fileRef = XU0000000000000000000001 /* XFUExtension.m */; };
 		XU000000000000000000002E /* XFUEditorViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = XU0000000000000000000002 /* XFUEditorViewController.m */; };
 		XU000000000000000000002F /* XFUTextDiff.m in Sources */ = {isa = PBXBuildFile; fileRef = XU0000000000000000000003 /* XFUTextDiff.m */; };
+		XU00000000000000000000F1 /* LanguageInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = XU000000000000000000000A /* LanguageInfo.plist */; };
 		XU0000000000000000000031 /* XFUEditor.xib in Resources */ = {isa = PBXBuildFile; fileRef = XU0000000000000000000007 /* XFUEditor.xib */; };
 		XU0000000000000000000032 /* XFUEditorMenus.xib in Resources */ = {isa = PBXBuildFile; fileRef = XU0000000000000000000008 /* XFUEditorMenus.xib */; };
 		XU0000000000000000000034 /* XFormsKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000100 /* XFormsKit.framework */; };
@@ -1923,6 +1924,7 @@
 			files = (
 				XU0000000000000000000031 /* XFUEditor.xib in Resources */,
 				XU0000000000000000000032 /* XFUEditorMenus.xib in Resources */,
+				XU00000000000000000000F1 /* LanguageInfo.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

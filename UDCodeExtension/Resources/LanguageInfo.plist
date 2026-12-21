@@ -22,5 +22,31 @@
 			<string>xml</string>
 		</dict>
 	</array>
+	<key>contributes</key>
+	<dict>
+		<key>commands</key>
+		<array>
+			<dict>
+				<key>command</key>
+				<string>xforms.newForm</string>
+				<key>title</key>
+				<string>New Form</string>
+				<key>shortTitle</key>
+				<string>Form</string>
+			</dict>
+		</array>
+		<key>menus</key>
+		<dict>
+			<key>file/newFile</key>
+			<array>
+				<dict>
+					<key>command</key>
+					<string>xforms.newForm</string>
+					<key>group</key>
+					<string>XForms</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
 </dict>
 </plist>
